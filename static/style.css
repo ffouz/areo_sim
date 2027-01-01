@@ -1,0 +1,90 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    background: #0d1720;
+    color: #e2e8f0;
+}
+
+header {
+    padding: 20px 30px;
+    background: #142430;
+    border-bottom: 1px solid #304653;
+}
+
+h1 {
+    margin: 0;
+    font-size: 26px;
+}
+
+header p {
+    margin-bottom: 0;
+    color: #94a3b8;
+}
+
+main {
+    max-width: 1400px;
+    margin: auto;
+    padding: 25px;
+    overflow-x: auto;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+select, button {
+    padding: 10px 16px;
+    background: #1e3442;
+    color: white;
+    border: 1px solid #456070;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2b4656;
+}
+
+#map {
+    display: block;
+    width: 100%;
+    border: 1px solid #304653;
+    border-radius: 6px;
+}
+
+#flight-count, #status {
+    color: #94a3b8;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #142430;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #304653;
+}
+
+th {
+    color: #94a3b8;
+}
+
+tbody tr:hover {
+    background: #1e3442;
+}

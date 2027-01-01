@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>FleetRadar</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>FleetRadar</h1>
+        <p>Airline Fleet Monitoring</p>
+    </header>
+
+    <main>
+
+        <div class="controls">
+
+            <select id="airline">
+                {% for code, name in airlines.items() %}
+                    <option value="{{ code }}">
+                        {{ name }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <button id="refresh">Refresh</button>
+
+            <span id="flight-count"></span>
+
+        </div>
+
+        <svg id="map" viewBox="0 0 1000 500">
+
+            <image href="{{ url_for('static', filename='world.svg') }}"
+                   width="1000"
+                   height="500" />
+
+            <g id="aircraft-layer"></g>
+
+        </svg>
+
+        <p id="status" role="status"></p>
+
+        <h2>Tracked Aircraft</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Flight</th>
+                    <th>Registration</th>
+                    <th>Type</th>
+                    <th>Origin</th>
+                    <th>Destination</th>
+                    <th>Altitude (ft)</th>
+                    <th>Speed (kt)</th>
+                </tr>
+            </thead>
+
+            <tbody id="flight-table"></tbody>
+        </table>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='map.js') }}">
+    </script>
+
+</body>
+</html>
