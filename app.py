@@ -1,9 +1,47 @@
-from flask import Flask, jsonify, render_template
+import os
+import secrets
+from flask import Flask, jsonify, render_template, request, Response
 from requests.exceptions import RequestException
 
 from flight_service import FR24_MODE, get_flights
 
 app = Flask(__name__)
+APP_USERNAME = os.getenv("APP_USERNAME")
+APP_PASSWORD = os.getenv("APP_PASSWORD")
+
+if not APP_USERNAME or not APP_PASSWORD:
+    raise RuntimeError("Application credentials are missing")
+
+
+@app.before_request
+def require_authentication():
+
+    auth = request.authorization
+
+    if auth and auth.type == "basic":
+
+        valid_username = secrets.compare_digest(
+            (auth.username or "").encode(),
+            APP_USERNAME.encode()
+        )
+
+        valid_password = secrets.compare_digest(
+            (auth.password or "").encode(),
+            APP_PASSWORD.encode()
+        )
+
+        if valid_username and valid_password:
+            return None
+
+    return Response(
+        "Authentication required",
+        401,
+        {
+            "WWW-Authenticate":
+                'Basic realm="FleetRadar"'
+        }
+    )
+
 AIRLINES = {"ACA": "Air Canada", "DAL": "Delta Air Lines", "UAL": "United Airlines"}
 
 
