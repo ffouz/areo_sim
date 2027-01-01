@@ -1,75 +1,59 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1">
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>FleetRadar</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 <body>
-
-    <header>
-        <h1>FleetRadar</h1>
-        <p>Airline Fleet Monitoring</p>
-    </header>
-
-    <main>
-
-        <div class="controls">
-
-            <select id="airline">
-                {% for code, name in airlines.items() %}
-                    <option value="{{ code }}">
-                        {{ name }}
-                    </option>
-                {% endfor %}
-            </select>
-
-            <button id="refresh">Refresh</button>
-
-            <span id="flight-count"></span>
-
+<header>
+    <div><h1>FleetRadar</h1><p>Airline fleet monitoring</p></div>
+    <span class="mode">{{ mode | upper }} MODE</span>
+</header>
+<main>
+    <div class="controls">
+        <label for="airline">Airline</label>
+        <select id="airline">
+            {% for code, name in airlines.items() %}
+                <option value="{{ code }}">{{ name }} ({{ code }})</option>
+            {% endfor %}
+        </select>
+        <button id="refresh" type="button">Refresh</button>
+        <span id="flight-count"></span>
+    </div>
+    <div class="fleet-summary">
+        <div class="metric"><span>Tracked aircraft</span><strong id="total-aircraft">0</strong></div>
+        <div class="metric"><span>Aircraft types</span><strong id="total-types">0</strong></div>
+        <div class="metric"><span>Average altitude</span><strong id="avg-altitude">N/A</strong></div>
+        <div class="metric"><span>Average speed</span><strong id="avg-speed">N/A</strong></div>
+    </div>
+    <div class="map-layout">
+        <div class="map-wrap">
+            <svg id="map" viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg" aria-label="Aircraft locations">
+                <image href="{{ url_for('static', filename='world.svg') }}" width="1000" height="500"/>
+                <g id="aircraft-layer"></g>
+            </svg>
+            <div class="map-tools">
+                <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+                <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+                <button id="reset-map" type="button">Reset</button>
+            </div>
         </div>
-
-        <svg id="map" viewBox="0 0 1000 500">
-
-            <image href="{{ url_for('static', filename='world.svg') }}"
-                   width="1000"
-                   height="500" />
-
-            <g id="aircraft-layer"></g>
-
-        </svg>
-
-        <p id="status" role="status"></p>
-
-        <h2>Tracked Aircraft</h2>
-
+        <aside id="aircraft-panel">
+            <div class="panel-heading">Aircraft details</div>
+            <div id="aircraft-details"><p class="muted">Select an aircraft.</p></div>
+        </aside>
+    </div>
+    <p id="status" role="status"></p>
+    <h2>Tracked aircraft</h2>
+    <div class="table-wrap">
         <table>
-            <thead>
-                <tr>
-                    <th>Flight</th>
-                    <th>Registration</th>
-                    <th>Type</th>
-                    <th>Origin</th>
-                    <th>Destination</th>
-                    <th>Altitude (ft)</th>
-                    <th>Speed (kt)</th>
-                </tr>
-            </thead>
-
+            <thead><tr><th>Flight</th><th>Registration</th><th>Type</th><th>Origin</th><th>Destination</th><th>Altitude (ft)</th><th>Speed (kt)</th></tr></thead>
             <tbody id="flight-table"></tbody>
         </table>
-
-    </main>
-
-    <script src="{{ url_for('static', filename='map.js') }}">
-    </script>
-
+    </div>
+</main>
+<script src="{{ url_for('static', filename='map.js') }}"></script>
 </body>
 </html>
